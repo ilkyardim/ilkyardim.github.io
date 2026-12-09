@@ -1,0 +1,33 @@
+İLK YARDIM · UYGULAMA SINAVI
+
+DOSYALAR
+  uygulama-sinavi.html   tek dosya, kendi başına çalışır
+  img/                   istasyon görselleri (Canva'da üretildi)
+
+NASIL EKLENİR (GitHub Pages)
+  1. github.com adresinde ilkyardim deposunu aç.
+  2. "Add file" > "Upload files" de.
+  3. uygulama-sinavi.html dosyasını sürükle.
+  4. img klasörünü de aynı şekilde sürükle (klasörün tamamını).
+  5. Altta "Commit changes" de.
+  6. Birkaç dakika sonra adres: ilkyardim.github.io/uygulama-sinavi.html
+  7. Ana sayfandaki menüye bu adrese bir bağlantı ekle.
+
+İÇİNDE NE VAR
+  8 istasyon: erişkin/çocuk/bebek temel yaşam desteği, yetişkin ve bebek
+  hava yolu tıkanıklığı, derlenme pozisyonu, dış kanama, şok pozisyonu.
+  Her istasyonda iki çalışma biçimi:
+    Sıralama      - basamaklar karışık gelir, doğru sıraya koyarsın
+    Kontrol listesi - uygulamayı yaparken yaptığın basamağa dokunursun
+  Süre tutulur, puan verilir, atlanan kritik basamaklar gösterilir.
+  En iyi puanlar telefonda saklanır, internet gerekmez.
+
+EKSİK GÖRSELLER (sonra eklenecek)
+  img/tikanma-bebek.png
+  img/kanama.png
+  img/sok.png
+  Bunlar gelene kadar o istasyonlarda görsel boş görünür, çalışmaya engel değil.
+
+NOT
+  Basamaklar, gönderdiğin Temel İlk Yardım Eğitimi sunumundaki
+  uygulama basamaklarından çıkarıldı.
