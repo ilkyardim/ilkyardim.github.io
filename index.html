@@ -62,6 +62,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sayac{display:flex;gap:6px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
 .sayac span{padding:4px 9px;border-radius:8px}
 .s-ok{background:var(--ok-soft);color:var(--ok)} .s-bad{background:var(--bad-soft);color:var(--bad)}
+.s-kron{background:var(--line);color:var(--muted)}
+.bas{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.bas .n{width:28px;height:28px;flex:none;border-radius:999px;background:var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.bas.kritik .n{background:var(--bad-soft);color:var(--bad)}
+.bas p{margin:0;line-height:1.5}
+.bas .et{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--bad);background:var(--bad-soft);padding:2px 6px;border-radius:5px;vertical-align:1px}
+.bolum{margin:22px 0 10px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.rakam.dort{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.rakam.dort{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cubuk{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
 .cubuk i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
 .hak{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted);font-weight:600}
@@ -171,16 +180,169 @@ const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function kayitOku(){ try{ return JSON.parse(localStorage.getItem("ilkyardim_sonuclar")||"{}"); }catch(e){ return {}; } }
-function kayitYaz(ad, yanlis, toplam){ try{ const k=kayitOku(); k[ad]={yanlis,toplam}; localStorage.setItem("ilkyardim_sonuclar", JSON.stringify(k)); }catch(e){} }
+function kayitYaz(ad, yanlis, toplam, sure){ try{ const k=kayitOku(); k[ad]={yanlis,toplam,sure}; localStorage.setItem("ilkyardim_sonuclar", JSON.stringify(k)); }catch(e){} }
+
+const UYGULAMA = [
+  {
+    id:"tyd-eriskin", ad:"Erişkinde Temel Yaşam Desteği", alt:"OED ile birlikte",
+    adimlar:[
+      {t:"Kendi güvenliğini ve hasta/yaralının güvenliğini sağlar", k:true},
+      {t:"Omuzlarına hafifçe dokunup yüksek sesle “İyi misiniz?” diye sorar", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder; görünen katı cisim varsa tek hamlede çıkarır"},
+      {t:"Baş geri – çene yukarı manevrası ile hava yolunu açar", k:true},
+      {t:"10 saniyeyi geçmeden göğsüne bakarak solunumu kontrol eder", k:true},
+      {t:"Solunum yoksa iman tahtasının alt yarısına el topuğunu yerleştirir"},
+      {t:"Diğer elini üste koyar, parmaklarını kilitler, kollarını 90 derece dik tutar"},
+      {t:"5–6 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Her basıdan sonra ellerini ayırmadan göğsün eski haline dönmesine izin verir"},
+      {t:"30 bası – 2 solunum olacak şekilde devam eder", k:true},
+      {t:"Solunum desteğinde burnu kapatır, göğüs kalkana kadar 1 saniye üfler"},
+      {t:"OED gelince açar, pedleri çıplak göğse şemaya uygun yerleştirir"},
+      {t:"Analiz sırasında kimsenin dokunmaması için yüksek sesle uyarır", k:true},
+      {t:"Şok sonrası hemen temel yaşam desteğine devam eder", k:true},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir; cihazı kapatmaz, pedleri çıkarmaz"}
+    ]
+  },
+  {
+    id:"tyd-cocuk", ad:"Çocukta Temel Yaşam Desteği", alt:"1 yaş – ergenlik arası",
+    adimlar:[
+      {t:"Kendi güvenliğini ve çocuğun güvenliğini sağlar", k:true},
+      {t:"Omuzlarına hafifçe dokunup yüksek sesle “İyi misiniz?” diye sorar", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder; görünen cismi ancak emin ise çıkarır"},
+      {t:"Hava yolunu açar ve 10 saniyeyi aşmadan solunumu kontrol eder", k:true},
+      {t:"Çocuğun durumuna göre tek el veya çift el tekniğine karar verir"},
+      {t:"El topuğunu iman tahtasının alt yarısına yerleştirir, dirseğini bükmez"},
+      {t:"5 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Tek ilk yardımcı 30 bası – 2 solunum, iki ilk yardımcı 15 bası – 2 solunum uygular", k:true},
+      {t:"Solunum desteğinde burnu kapatır, göğüs kalkana kadar 1 saniye üfler"},
+      {t:"Uygulamayı 2 dakika içinde 5 kez tekrarladıktan sonra çocuğu kontrol eder"},
+      {t:"8 yaş altında çocuk pedi kullanır; yoksa yetişkin pedini kullanır"},
+      {t:"Pedler büyük ve birbirine değecekse ön–arka pozisyonu kullanır"},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir"}
+    ]
+  },
+  {
+    id:"tyd-bebek", ad:"Bebekte Temel Yaşam Desteği", alt:"29 gün – 1 yaş",
+    adimlar:[
+      {t:"Kendi güvenliğini ve bebeğin güvenliğini sağlar", k:true},
+      {t:"Gözleriyle takip ediyor mu, sese dönüyor mu diye yanıtı kontrol eder", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder"},
+      {t:"Hava yolunu açar ve 10 saniyeyi aşmadan solunumu kontrol eder", k:true},
+      {t:"İki meme çizgisinin ortasına, iman tahtası üzerine iki parmağını yerleştirir", k:true},
+      {t:"4 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Her basıdan sonra göğsün eski haline dönmesine izin verir"},
+      {t:"Tek ilk yardımcı 30 bası – 2 solunum, iki ilk yardımcı 15 bası – 2 solunum uygular", k:true},
+      {t:"Ağzını bebeğin ağız ve burnuna yerleştirerek 1 saniye üfler", k:true},
+      {t:"Uygulamayı 2 dakika içinde 5 kez tekrarladıktan sonra bebeği kontrol eder"},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir; cihazı kapatmaz"}
+    ]
+  },
+  {
+    id:"tikanma-eriskin", ad:"Yetişkinde Tam Hava Yolu Tıkanıklığı", alt:"Bilinç açık",
+    adimlar:[
+      {t:"Konuşamıyor, öksüremiyor ve nefes alamıyorsa tam tıkanma olduğunu anlar", k:true},
+      {t:"Etrafa seslenir, yardım ister; 112 aranır veya aratılır", k:true},
+      {t:"Kişinin yan tarafında ve biraz arkasında durur"},
+      {t:"Bir eliyle göğsünü destekler ve kişiyi öne doğru eğer", k:true},
+      {t:"Diğer elin topuğuyla kürek kemikleri arasına 5 defa sert vurur", k:true},
+      {t:"Cismin çıkıp çıkmadığını ve nefes alıp almadığını kontrol eder", k:true},
+      {t:"Çıkmadıysa arkasına geçer, iki kolunu karnın üst kısmına yerleştirir"},
+      {t:"Kişiyi öne eğer; yumruğunun başparmak tarafını göbek ile iman tahtası ucu arasına koyar", k:true},
+      {t:"5 karın basısı uygular"},
+      {t:"5 sırt vurusu ile 5 karın basısını dönüşümlü olarak sürdürür", k:true},
+      {t:"Aşırı şişman veya gebe ise karın basısı yerine göğüs basısı uygular"},
+      {t:"Kişi bilincini kaybederse yere yatırır ve temel yaşam desteğine başlar", k:true}
+    ]
+  },
+  {
+    id:"tikanma-bebek", ad:"Bebekte Tam Hava Yolu Tıkanıklığı", alt:"Bilinç açık",
+    adimlar:[
+      {t:"Etrafa seslenir, yardım ister; 112 aranır veya aratılır", k:true},
+      {t:"Oturur veya diz çöker, uyluklarından destek alır"},
+      {t:"Bebeği yüzü yere bakacak, başı gövdesinden aşağıda olacak şekilde ön koluna yatırır", k:true},
+      {t:"Başparmağı ve bir parmağı ile çeneyi destekler; boğazına baskı yapmaz", k:true},
+      {t:"Avuç tabanıyla kürek kemikleri arasına 5 defa sert sırt vurusu yapar", k:true},
+      {t:"Çıkmadıysa bebeği tek hamlede diğer koluna sırtüstü çevirir, başını destekler", k:true},
+      {t:"Cismin çıkıp çıkmadığını ve bebeğin nefes alıp almadığını kontrol eder"},
+      {t:"Meme çizgisinin bir parmak altına iki parmağını koyar"},
+      {t:"5 defa göğüs basısı yapar: daha keskin, daha yavaş, içeri ve yukarı doğru", k:true},
+      {t:"5 sırt vurusu ile 5 göğüs basısını dönüşümlü olarak sürdürür", k:true},
+      {t:"Bebek bilincini kaybederse sert yüzeye yatırır ve temel yaşam desteğine başlar", k:true}
+    ]
+  },
+  {
+    id:"derlenme", ad:"Derlenme (Koma) Pozisyonu", alt:"Bilinci kapalı, nefes alan kişi",
+    adimlar:[
+      {t:"Kişinin bilinci kapalı ama normal nefes aldığından emin olur", k:true},
+      {t:"Yerde değilse yere yatırır"},
+      {t:"Çevirmek istediği tarafa diz çöker"},
+      {t:"Varsa gözlüğünü çıkarır"},
+      {t:"Her iki bacağının da uzanmış olduğundan emin olur"},
+      {t:"Yanındaki kolu vücuda dik açı ile yerleştirir, ön kolu avuç içi yukarı bakacak şekilde büker", k:true},
+      {t:"Diğer kolu göğsünün üzerine koyar, el arkasını yanağa yerleştirir ve tutar", k:true},
+      {t:"Uzaktaki bacağı diz seviyesinden tutup ayak yerde kalacak şekilde büker"},
+      {t:"Bükülen bacağı kendine doğru çekerek kişiyi döndürür", k:true},
+      {t:"Üst bacağı kalça ve diz dik açıda olacak şekilde yerleştirir"},
+      {t:"Başını hafif arkaya eğerek hava yolu açıklığını sağlar", k:true}
+    ]
+  },
+  {
+    id:"kanama", ad:"Dış Kanama Kontrolü", alt:"Doğrudan bası, bandaj, turnike",
+    adimlar:[
+      {t:"Hasta/yaralıyı sakinleştirir", k:true},
+      {t:"Düz zemine sırtüstü yatırır; yaralanma hafifse oturur pozisyon verir"},
+      {t:"Yaşamsal fonksiyonlarını değerlendirir, 112'yi arar veya aratır", k:true},
+      {t:"Yaralanma bölgesindeki saat, bilezik, yüzük gibi takıları çıkarır", k:true},
+      {t:"Kanamanın kaynağını görmek için kıyafeti açar veya keser"},
+      {t:"Temiz bir bezle yara üzerine doğrudan bası uygular", k:true},
+      {t:"Basıyı en az 5 dakika sürdürür", k:true},
+      {t:"İlk bez ıslanırsa kaldırmadan üzerine ikinci bezi koyar", k:true},
+      {t:"Bezi sabitlemek için basınçlı bandaj uygular; dolaşımı kesecek kadar sıkmaz"},
+      {t:"Ağrı, uyuşma, renk değişikliği gibi çok sıkı bandaj işaretlerine dikkat eder"},
+      {t:"Durmayan ciddi kol/bacak kanamasında turnike uygular (en az 5–10 cm genişliğinde malzeme)", k:true},
+      {t:"Turnikeyi kol veya uyluk gibi tek kemikli bölgeye, kanamaya en yakın sağlam deriye uygular", k:true},
+      {t:"Kanama durunca daha fazla sıkmaz, üzerini örtmez, saatini yazar", k:true},
+      {t:"Sağlık ekibi gelene kadar turnikeyi gevşetmez, açmaz", k:true},
+      {t:"Şok bulgusu varsa şok pozisyonu verir, 2–3 dakikada bir kontrol eder"}
+    ]
+  },
+  {
+    id:"sok", ad:"Şok Pozisyonu", alt:"Şokta ilk yardım",
+    adimlar:[
+      {t:"Bilincini kontrol eder, 112'yi arar veya aratır", k:true},
+      {t:"Düz zemine sırtüstü yatırır", k:true},
+      {t:"Hava yolu ve solunumunu kontrol eder", k:true},
+      {t:"Dış kanama varsa hemen kontrol altına alır", k:true},
+      {t:"Ayaklarını 30–60 derece kaldırır", k:true},
+      {t:"Bacakların altına destek koyar (battaniye, yastık, kıvrılmış giysi)"},
+      {t:"Hareket ağrı veriyorsa ayakları kaldırmaz"},
+      {t:"Sıkı kıyafetleri gevşetir, ıslak kıyafetleri çıkarır"},
+      {t:"Üzerini örterek ısı kaybını önler", k:true},
+      {t:"Yiyecek veya içecek vermez", k:true},
+      {t:"Kusuyorsa yan çevirir; bilinci kötüleşirse derlenme pozisyonu verir"},
+      {t:"Solunum durursa temel yaşam desteğine başlar", k:true}
+    ]
+  }
+];
 
 let S = null; // aktif sınav durumu
+let kronTik = null;
+function sureMetni(sn){ const d=Math.floor(sn/60), s2=sn%60; return String(d).padStart(2,"0")+":"+String(s2).padStart(2,"0"); }
+function gecenSure(){ return S && S.t0 ? Math.floor((Date.now()-S.t0)/1000) : 0; }
+function kronYaz(){ const e=document.getElementById("kron"); if(e) e.textContent="⏱ "+sureMetni(gecenSure()); }
+function kronBaslat(){ clearInterval(kronTik); kronTik=setInterval(kronYaz,1000); kronYaz(); }
+function kronDurdur(){ clearInterval(kronTik); kronTik=null; }
 
 function anaSayfa(){
+  kronDurdur();
   S = null;
   const kay = kayitOku();
   const kart = (no, ad, alt, sinif) => {
     const r = kay[ad]; let rozet = "";
-    if (r) rozet = `<span class="sonuc ${r.yanlis<=HAK?"gecti":"kaldi"}">Son: ${r.yanlis} yanlış</span>`;
+    if (r) rozet = `<span class="sonuc ${r.yanlis<=HAK?"gecti":"kaldi"}">Son: ${r.yanlis} yanlış${r.sure?" · "+sureMetni(r.sure):""}</span>`;
     return `<button class="test" data-ad="${esc(ad)}"><span class="no ${sinif||""}">${no}</span><span class="bilgi"><b>${esc(ad)}</b><small>${alt}</small></span>${rozet}</button>`;
   };
   let h = `<header class="top"><div class="cross"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></div>
@@ -192,9 +354,12 @@ function anaSayfa(){
     h += kart(i+1, t.ad, alt);
   });
   h += kart(`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 5l2 2-2 2M18 15l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Karışık sınav", "Bütün testlerden rastgele 25 soru. Gerçek sınav provası.", "karisik");
-  h += `</div><p class="not">Test 4, 5 ve 6 için cevap anahtarı verilmemişti; doğru cevaplar ilk yardım eğitim sunumuyla tek tek kontrol edildi.</p>`;
+  h += `</div><p class="not">Test 4, 5 ve 6 için cevap anahtarı verilmemişti; doğru cevaplar ilk yardım eğitim sunumuyla tek tek kontrol edildi.</p>
+    <h3 class="bolum">Uygulama sınavı</h3>
+    <div class="testler"><button class="test" id="uygGiris"><span class="no karisik"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6M18 4v16M15 17l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bilgi"><b>Uygulama basamakları</b><small>8 istasyon · temel yaşam desteği, tıkanma, kanama, şok<br>Yapılış sırası, kritik basamaklar işaretli</small></span></button></div>`;
   app.innerHTML = h;
-  app.querySelectorAll(".test").forEach(b => b.onclick = () => basla(b.dataset.ad));
+  app.querySelectorAll(".test[data-ad]").forEach(b => b.onclick = () => basla(b.dataset.ad));
+  document.getElementById("uygGiris").onclick = uygulamaListe;
   window.scrollTo(0,0);
 }
 
@@ -205,8 +370,10 @@ function basla(ad, liste){
   if (liste) sorular = liste;
   else if (ad === "Karışık sınav") sorular = karistir(TESTLER.flatMap(t => t.sorular.map(q => ({...q, kaynak:t.ad})))).slice(0,25);
   else { const t = TESTLER.find(x => x.ad === ad); sorular = t.sorular.map(q => ({...q, kaynak:t.ad})); }
-  S = {ad, sorular, i:0, cevaplar:[], tekrar: !!liste};
+  sorular = sorular.map(q => { const idx = karistir(q.o.map((_,i)=>i)); return {...q, o: idx.map(i=>q.o[i]), d: idx.indexOf(q.d)}; });
+  S = {ad, sorular, i:0, cevaplar:[], tekrar: !!liste, t0: Date.now()};
   soruGoster();
+  kronBaslat();
 }
 
 function hakSvg(dolu){ return `<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="${dolu?"var(--bad)":"none"}" stroke="var(--bad)" stroke-width="2"/></svg>`; }
@@ -216,7 +383,7 @@ function ust(){
   const kalan = Math.max(0, HAK - bad);
   let k = ""; for (let i=0;i<HAK;i++) k += hakSvg(i < kalan);
   return `<div class="ust"><div class="ustsatir"><button class="geri" id="cik">← Testler</button><h2>${esc(S.ad)}${S.tekrar?" · Yanlışlar":""}</h2>
-    <div class="sayac"><span class="s-ok" aria-label="doğru">✓ ${ok}</span><span class="s-bad" aria-label="yanlış">✗ ${bad}</span></div></div>
+    <div class="sayac"><span class="s-kron" id="kron" aria-label="süre">⏱ ${sureMetni(gecenSure())}</span><span class="s-ok" aria-label="doğru">✓ ${ok}</span><span class="s-bad" aria-label="yanlış">✗ ${bad}</span></div></div>
     <div class="cubuk"><i style="width:${(S.cevaplar.length/n*100).toFixed(1)}%"></i></div>
     ${S.tekrar ? "" : `<div class="hak">Kalan yanlış hakkı: <span class="k">${k}</span></div>`}</div>`;
 }
@@ -231,6 +398,7 @@ function soruGoster(){
   app.innerHTML = h;
   document.getElementById("cik").onclick = anaSayfa;
   app.querySelectorAll(".sik").forEach(b => b.onclick = () => cevapla(+b.dataset.j));
+  kronYaz();
   window.scrollTo(0,0);
 }
 
@@ -264,17 +432,19 @@ function cevapla(j){
 function sonraki(){ if (S.i < S.sorular.length-1){ S.i++; soruGoster(); } else sonuc(); }
 
 function sonuc(){
+  kronDurdur();
+  const sure = gecenSure();
   const n = S.sorular.length, ok = S.cevaplar.filter(c=>c.dogru).length, bad = n - ok;
   const gecti = bad <= HAK;
-  if (!S.tekrar) kayitYaz(S.ad, bad, n);
+  if (!S.tekrar) kayitYaz(S.ad, bad, n, sure);
   const yanlislar = S.sorular.map((q,i)=>({q, c:S.cevaplar[i]})).filter(x=>!x.c.dogru);
   let h = `<div class="ust"><div class="ustsatir"><button class="geri" id="cik">← Testler</button><h2>${esc(S.ad)}${S.tekrar?" · Yanlışlar":""}</h2></div></div>`;
   if (S.tekrar) {
-    h += `<section class="sonucust ${bad===0?"gecti":"kaldi"}"><h2>${bad===0?"Hepsi doğru!":bad+" yanlış"}</h2><p>Yanlış yaptığın ${n} sorudan ${ok} tanesini bu sefer doğru bildin.</p></section>`;
+    h += `<section class="sonucust ${bad===0?"gecti":"kaldi"}"><h2>${bad===0?"Hepsi doğru!":bad+" yanlış"}</h2><p>Yanlış yaptığın ${n} sorudan ${ok} tanesini bu sefer doğru bildin. Süre: ${sureMetni(sure)}</p></section>`;
   } else {
     h += `<section class="sonucust ${gecti?"gecti":"kaldi"}"><h2>${gecti?"GEÇTİN":"KALDIN"}</h2>
       <p>${n} soruda <b>${bad}</b> yanlış yaptın. ${gecti ? (bad===0?"Hiç yanlışın yok, harika!":"En fazla "+HAK+" yanlış hakkın vardı.") : "En fazla "+HAK+" yanlış yapabilirsin, "+(bad-HAK)+" fazlan var."}</p></section>
-      <div class="rakam"><div><b>${ok}</b><span>Doğru</span></div><div><b>${bad}</b><span>Yanlış</span></div><div><b>%${Math.round(ok/n*100)}</b><span>Başarı</span></div></div>`;
+      <div class="rakam dort"><div><b>${ok}</b><span>Doğru</span></div><div><b>${bad}</b><span>Yanlış</span></div><div><b>%${Math.round(ok/n*100)}</b><span>Başarı</span></div><div><b>${sureMetni(sure)}</b><span>Süre</span></div></div>`;
   }
   h += `<div class="alt">${yanlislar.length?`<button class="btn" id="tekrar">Yanlışları tekrar çöz</button>`:""}<button class="btn ikincil" id="bastan">Testi baştan çöz</button></div>`;
   if (yanlislar.length) {
@@ -300,6 +470,36 @@ document.addEventListener("keydown", e => {
   if (idx !== undefined && S.cevaplar.length === S.i && app.querySelector(".sik")) { e.preventDefault(); cevapla(idx); }
   else if (e.key === "Enter" && document.getElementById("ileri") && document.activeElement !== document.getElementById("ileri")) { e.preventDefault(); sonraki(); }
 });
+
+function uygulamaListe(){
+  kronDurdur(); S = null;
+  let h = `<div class="ust"><div class="ustsatir"><button class="geri" id="cik">← Testler</button><h2>Uygulama sınavı</h2></div></div>
+    <p class="not" style="margin:0 0 12px">Uygulama sınavında yapacağın işlemlerin sırası. Her istasyonu baştan sona oku, sıralamayı aklında tut. Kırmızı numaralı basamaklar kritiktir, atlanırsa sınav kaybedilir.</p>
+    <div class="testler">`;
+  UYGULAMA.forEach((v,i) => {
+    h += `<button class="test" data-u="${i}"><span class="no">${i+1}</span><span class="bilgi"><b>${esc(v.ad)}</b><small>${esc(v.alt)} · ${v.adimlar.length} basamak</small></span></button>`;
+  });
+  h += `</div>`;
+  app.innerHTML = h;
+  document.getElementById("cik").onclick = anaSayfa;
+  app.querySelectorAll(".test").forEach(b => b.onclick = () => uygulamaGoster(+b.dataset.u));
+  window.scrollTo(0,0);
+}
+
+function uygulamaGoster(i){
+  const v = UYGULAMA[i];
+  let h = `<div class="ust"><div class="ustsatir"><button class="geri" id="cik">← Uygulama sınavı</button><h2>${esc(v.ad)}</h2></div></div>
+    <p class="not" style="margin:0 0 12px">${esc(v.alt)} · ${v.adimlar.length} basamak</p>`;
+  v.adimlar.forEach((a,j) => {
+    h += `<div class="bas ${a.k?"kritik":""}"><span class="n">${j+1}</span><p>${esc(a.t)}${a.k?'<span class="et">kritik</span>':''}</p></div>`;
+  });
+  h += `<div class="alt">${i>0?`<button class="btn ikincil" id="onceki">← Önceki istasyon</button>`:""}${i<UYGULAMA.length-1?`<button class="btn" id="sonrakiIst">Sonraki istasyon →</button>`:""}</div>`;
+  app.innerHTML = h;
+  document.getElementById("cik").onclick = uygulamaListe;
+  const o = document.getElementById("onceki"); if (o) o.onclick = () => uygulamaGoster(i-1);
+  const sn = document.getElementById("sonrakiIst"); if (sn) sn.onclick = () => uygulamaGoster(i+1);
+  window.scrollTo(0,0);
+}
 
 anaSayfa();
 </script>
