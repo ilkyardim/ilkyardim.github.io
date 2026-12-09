@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İlk Yardım · Uygulama Sınavı</title>
+<style>
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --line:#DDE1E7; --ink:#15181D; --mut:#5A6270;
+  --ana:#B3261E; --ana2:#8E1B15; --ok:#1E7A4B; --okbg:#E7F3EC; --no:#A93226; --nobg:#FBEBE9;
+  --sari:#9A5B00; --saribg:#FFF4E5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--ana);color:#fff;padding:18px 14px 16px}
+header .in{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header p{margin:5px 0 0;font-size:13px;opacity:.9}
+h2{font-size:16px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.ist{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer}
+.ist img{width:84px;height:64px;flex:none;object-fit:cover;border-radius:8px;background:#EEF0F3}
+.ist .t{flex:1;min-width:0}
+.ist .t b{display:block;font-size:15px;line-height:1.3}
+.ist .t span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.rozet{font-size:11px;font-weight:700;padding:4px 8px;border-radius:5px;background:#EEF0F3;color:var(--mut);white-space:nowrap}
+.rozet.ok{background:var(--okbg);color:var(--ok)}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700;
+  background:var(--ana);color:#fff;cursor:pointer;font-family:inherit}
+.btn.ikincil{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.satir{display:flex;gap:9px}
+.satir .btn{flex:1}
+.ust{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+.ust .geri{width:38px;height:38px;flex:none;border:1px solid var(--line);background:var(--card);
+  border-radius:9px;font-size:18px;line-height:1;cursor:pointer}
+.ust .bilgi{flex:1;min-width:0}
+.ust .bilgi b{display:block;font-size:16px}
+.ust .bilgi span{font-size:12px;color:var(--mut)}
+.sure{font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.gorsel{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#EEF0F3}
+.adim{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;
+  font-size:14px;line-height:1.45;font-family:inherit;color:var(--ink)}
+.adim .no{width:26px;height:26px;flex:none;border-radius:999px;background:#EEF0F3;color:var(--mut);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.adim.secili{border-color:var(--ana);background:#FDF6F5}
+.adim.secili .no{background:var(--ana);color:#fff}
+.adim.dogru{border-color:var(--ok);background:var(--okbg)}
+.adim.dogru .no{background:var(--ok);color:#fff}
+.adim.yanlis{border-color:var(--no);background:var(--nobg)}
+.adim.yanlis .no{background:var(--no);color:#fff}
+.adim .kr{font-size:10px;font-weight:700;color:var(--no);background:var(--nobg);
+  padding:2px 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.ipucu{font-size:12px;color:var(--mut);margin:0 0 10px}
+.sonuc{text-align:center;padding:20px 14px}
+.sonuc .puan{font-size:44px;font-weight:700;line-height:1;margin:6px 0}
+.sonuc .alt{font-size:13px;color:var(--mut)}
+.deger{display:flex;justify-content:space-between;align-items:center;padding:11px 0;
+  border-bottom:1px solid #EFF1F4;font-size:14px}
+.deger:last-child{border-bottom:0}
+.deger b{font-size:15px}
+.uyari{background:var(--saribg);border:1px solid #E8D59B;color:#6B5516;border-radius:9px;
+  padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.gizli{display:none}
+@media (max-width:420px){ .ist img{width:68px;height:54px} header h1{font-size:17px} }
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <h1>İlk Yardım · Uygulama Sınavı</h1>
+  <p>Basamakları sırayla uygula, süren tutulur</p>
+</div></header>
+
+<div class="wrap">
+
+  <!-- ANA EKRAN -->
+  <div id="ana">
+    <h2>İstasyonlar</h2>
+    <p class="ipucu">Bir istasyon seç. Basamakları doğru sıraya koy, sonra kontrol listesiyle uygula.</p>
+    <div id="liste"></div>
+
+    <h2>Bilmen gereken sayılar</h2>
+    <div class="card" id="degerler"></div>
+  </div>
+
+  <!-- İSTASYON EKRANI -->
+  <div id="istasyon" class="gizli">
+    <div class="ust">
+      <button class="geri" id="geri" aria-label="Geri">‹</button>
+      <div class="bilgi"><b id="baslik"></b><span id="altbaslik"></span></div>
+      <div class="sure" id="sure">00:00</div>
+    </div>
+
+    <img class="gorsel" id="gorsel" alt="">
+
+    <h2 id="modBaslik">Basamakları sıraya koy</h2>
+    <p class="ipucu" id="modIpucu">Doğru sırayla dokun. Yanlış dokunursan kırmızı yanar, doğrusuna geçersin.</p>
+    <div id="adimlar"></div>
+
+    <div class="satir" style="margin-top:12px">
+      <button class="btn ikincil" id="yeniden">Baştan</button>
+      <button class="btn" id="digerMod">Kontrol listesi</button>
+    </div>
+  </div>
+
+  <!-- SONUÇ -->
+  <div id="sonuc" class="gizli">
+    <div class="card sonuc">
+      <div class="alt" id="sonucBaslik"></div>
+      <div class="puan" id="sonucPuan"></div>
+      <div class="alt" id="sonucAlt"></div>
+    </div>
+    <div class="card" id="sonucDetay"></div>
+    <div class="satir">
+      <button class="btn ikincil" id="sonucAna">İstasyonlar</button>
+      <button class="btn" id="sonucTekrar">Tekrar dene</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const VERI = [
+  {
+    id:"tyd-eriskin", ad:"Erişkinde Temel Yaşam Desteği", alt:"OED ile birlikte", img:"img/tyd-eriskin.png",
+    adimlar:[
+      {t:"Kendi güvenliğini ve hasta/yaralının güvenliğini sağlar", k:true},
+      {t:"Omuzlarına hafifçe dokunup yüksek sesle “İyi misiniz?” diye sorar", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder; görünen katı cisim varsa tek hamlede çıkarır"},
+      {t:"Baş geri – çene yukarı manevrası ile hava yolunu açar", k:true},
+      {t:"10 saniyeyi geçmeden göğsüne bakarak solunumu kontrol eder", k:true},
+      {t:"Solunum yoksa iman tahtasının alt yarısına el topuğunu yerleştirir"},
+      {t:"Diğer elini üste koyar, parmaklarını kilitler, kollarını 90 derece dik tutar"},
+      {t:"5–6 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Her basıdan sonra ellerini ayırmadan göğsün eski haline dönmesine izin verir"},
+      {t:"30 bası – 2 solunum olacak şekilde devam eder", k:true},
+      {t:"Solunum desteğinde burnu kapatır, göğüs kalkana kadar 1 saniye üfler"},
+      {t:"OED gelince açar, pedleri çıplak göğse şemaya uygun yerleştirir"},
+      {t:"Analiz sırasında kimsenin dokunmaması için yüksek sesle uyarır", k:true},
+      {t:"Şok sonrası hemen temel yaşam desteğine devam eder", k:true},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir; cihazı kapatmaz, pedleri çıkarmaz"}
+    ]
+  },
+  {
+    id:"tyd-cocuk", ad:"Çocukta Temel Yaşam Desteği", alt:"1 yaş – ergenlik arası", img:"img/tyd-cocuk.png",
+    adimlar:[
+      {t:"Kendi güvenliğini ve çocuğun güvenliğini sağlar", k:true},
+      {t:"Omuzlarına hafifçe dokunup yüksek sesle “İyi misiniz?” diye sorar", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder; görünen cismi ancak emin ise çıkarır"},
+      {t:"Hava yolunu açar ve 10 saniyeyi aşmadan solunumu kontrol eder", k:true},
+      {t:"Çocuğun durumuna göre tek el veya çift el tekniğine karar verir"},
+      {t:"El topuğunu iman tahtasının alt yarısına yerleştirir, dirseğini bükmez"},
+      {t:"5 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Tek ilk yardımcı 30 bası – 2 solunum, iki ilk yardımcı 15 bası – 2 solunum uygular", k:true},
+      {t:"Solunum desteğinde burnu kapatır, göğüs kalkana kadar 1 saniye üfler"},
+      {t:"Uygulamayı 2 dakika içinde 5 kez tekrarladıktan sonra çocuğu kontrol eder"},
+      {t:"8 yaş altında çocuk pedi kullanır; yoksa yetişkin pedini kullanır"},
+      {t:"Pedler büyük ve birbirine değecekse ön–arka pozisyonu kullanır"},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir"}
+    ]
+  },
+  {
+    id:"tyd-bebek", ad:"Bebekte Temel Yaşam Desteği", alt:"29 gün – 1 yaş", img:"img/tyd-bebek.png",
+    adimlar:[
+      {t:"Kendi güvenliğini ve bebeğin güvenliğini sağlar", k:true},
+      {t:"Gözleriyle takip ediyor mu, sese dönüyor mu diye yanıtı kontrol eder", k:true},
+      {t:"Yanıt yoksa etrafa seslenir, 112'yi arar veya aratır ve OED istenir", k:true},
+      {t:"Ağız içini kontrol eder"},
+      {t:"Hava yolunu açar ve 10 saniyeyi aşmadan solunumu kontrol eder", k:true},
+      {t:"İki meme çizgisinin ortasına, iman tahtası üzerine iki parmağını yerleştirir", k:true},
+      {t:"4 cm derinlikte, dakikada 100–120 hızda göğüs basısı uygular", k:true},
+      {t:"Her basıdan sonra göğsün eski haline dönmesine izin verir"},
+      {t:"Tek ilk yardımcı 30 bası – 2 solunum, iki ilk yardımcı 15 bası – 2 solunum uygular", k:true},
+      {t:"Ağzını bebeğin ağız ve burnuna yerleştirerek 1 saniye üfler", k:true},
+      {t:"Uygulamayı 2 dakika içinde 5 kez tekrarladıktan sonra bebeği kontrol eder"},
+      {t:"Yaşam belirtisi varsa derlenme pozisyonu verir; cihazı kapatmaz"}
+    ]
+  },
+  {
+    id:"tikanma-eriskin", ad:"Yetişkinde Tam Hava Yolu Tıkanıklığı", alt:"Bilinç açık", img:"img/tikanma-eriskin.png",
+    adimlar:[
+      {t:"Konuşamıyor, öksüremiyor ve nefes alamıyorsa tam tıkanma olduğunu anlar", k:true},
+      {t:"Etrafa seslenir, yardım ister; 112 aranır veya aratılır", k:true},
+      {t:"Kişinin yan tarafında ve biraz arkasında durur"},
+      {t:"Bir eliyle göğsünü destekler ve kişiyi öne doğru eğer", k:true},
+      {t:"Diğer elin topuğuyla kürek kemikleri arasına 5 defa sert vurur", k:true},
+      {t:"Cismin çıkıp çıkmadığını ve nefes alıp almadığını kontrol eder", k:true},
+      {t:"Çıkmadıysa arkasına geçer, iki kolunu karnın üst kısmına yerleştirir"},
+      {t:"Kişiyi öne eğer; yumruğunun başparmak tarafını göbek ile iman tahtası ucu arasına koyar", k:true},
+      {t:"5 karın basısı uygular"},
+      {t:"5 sırt vurusu ile 5 karın basısını dönüşümlü olarak sürdürür", k:true},
+      {t:"Aşırı şişman veya gebe ise karın basısı yerine göğüs basısı uygular"},
+      {t:"Kişi bilincini kaybederse yere yatırır ve temel yaşam desteğine başlar", k:true}
+    ]
+  },
+  {
+    id:"tikanma-bebek", ad:"Bebekte Tam Hava Yolu Tıkanıklığı", alt:"Bilinç açık", img:"img/tikanma-bebek.png",
+    adimlar:[
+      {t:"Etrafa seslenir, yardım ister; 112 aranır veya aratılır", k:true},
+      {t:"Oturur veya diz çöker, uyluklarından destek alır"},
+      {t:"Bebeği yüzü yere bakacak, başı gövdesinden aşağıda olacak şekilde ön koluna yatırır", k:true},
+      {t:"Başparmağı ve bir parmağı ile çeneyi destekler; boğazına baskı yapmaz", k:true},
+      {t:"Avuç tabanıyla kürek kemikleri arasına 5 defa sert sırt vurusu yapar", k:true},
+      {t:"Çıkmadıysa bebeği tek hamlede diğer koluna sırtüstü çevirir, başını destekler", k:true},
+      {t:"Cismin çıkıp çıkmadığını ve bebeğin nefes alıp almadığını kontrol eder"},
+      {t:"Meme çizgisinin bir parmak altına iki parmağını koyar"},
+      {t:"5 defa göğüs basısı yapar: daha keskin, daha yavaş, içeri ve yukarı doğru", k:true},
+      {t:"5 sırt vurusu ile 5 göğüs basısını dönüşümlü olarak sürdürür", k:true},
+      {t:"Bebek bilincini kaybederse sert yüzeye yatırır ve temel yaşam desteğine başlar", k:true}
+    ]
+  },
+  {
+    id:"derlenme", ad:"Derlenme (Koma) Pozisyonu", alt:"Bilinci kapalı, nefes alan kişi", img:"img/derlenme.png",
+    adimlar:[
+      {t:"Kişinin bilinci kapalı ama normal nefes aldığından emin olur", k:true},
+      {t:"Yerde değilse yere yatırır"},
+      {t:"Çevirmek istediği tarafa diz çöker"},
+      {t:"Varsa gözlüğünü çıkarır"},
+      {t:"Her iki bacağının da uzanmış olduğundan emin olur"},
+      {t:"Yanındaki kolu vücuda dik açı ile yerleştirir, ön kolu avuç içi yukarı bakacak şekilde büker", k:true},
+      {t:"Diğer kolu göğsünün üzerine koyar, el arkasını yanağa yerleştirir ve tutar", k:true},
+      {t:"Uzaktaki bacağı diz seviyesinden tutup ayak yerde kalacak şekilde büker"},
+      {t:"Bükülen bacağı kendine doğru çekerek kişiyi döndürür", k:true},
+      {t:"Üst bacağı kalça ve diz dik açıda olacak şekilde yerleştirir"},
+      {t:"Başını hafif arkaya eğerek hava yolu açıklığını sağlar", k:true}
+    ]
+  },
+  {
+    id:"kanama", ad:"Dış Kanama Kontrolü", alt:"Doğrudan bası, bandaj, turnike", img:"img/kanama.png",
+    adimlar:[
+      {t:"Hasta/yaralıyı sakinleştirir", k:true},
+      {t:"Düz zemine sırtüstü yatırır; yaralanma hafifse oturur pozisyon verir"},
+      {t:"Yaşamsal fonksiyonlarını değerlendirir, 112'yi arar veya aratır", k:true},
+      {t:"Yaralanma bölgesindeki saat, bilezik, yüzük gibi takıları çıkarır", k:true},
+      {t:"Kanamanın kaynağını görmek için kıyafeti açar veya keser"},
+      {t:"Temiz bir bezle yara üzerine doğrudan bası uygular", k:true},
+      {t:"Basıyı en az 5 dakika sürdürür", k:true},
+      {t:"İlk bez ıslanırsa kaldırmadan üzerine ikinci bezi koyar", k:true},
+      {t:"Bezi sabitlemek için basınçlı bandaj uygular; dolaşımı kesecek kadar sıkmaz"},
+      {t:"Ağrı, uyuşma, renk değişikliği gibi çok sıkı bandaj işaretlerine dikkat eder"},
+      {t:"Durmayan ciddi kol/bacak kanamasında turnike uygular (en az 5–10 cm genişliğinde malzeme)", k:true},
+      {t:"Turnikeyi kol veya uyluk gibi tek kemikli bölgeye, kanamaya en yakın sağlam deriye uygular", k:true},
+      {t:"Kanama durunca daha fazla sıkmaz, üzerini örtmez, saatini yazar", k:true},
+      {t:"Sağlık ekibi gelene kadar turnikeyi gevşetmez, açmaz", k:true},
+      {t:"Şok bulgusu varsa şok pozisyonu verir, 2–3 dakikada bir kontrol eder"}
+    ]
+  },
+  {
+    id:"sok", ad:"Şok Pozisyonu", alt:"Şokta ilk yardım", img:"img/sok.png",
+    adimlar:[
+      {t:"Bilincini kontrol eder, 112'yi arar veya aratır", k:true},
+      {t:"Düz zemine sırtüstü yatırır", k:true},
+      {t:"Hava yolu ve solunumunu kontrol eder", k:true},
+      {t:"Dış kanama varsa hemen kontrol altına alır", k:true},
+      {t:"Ayaklarını 30–60 derece kaldırır", k:true},
+      {t:"Bacakların altına destek koyar (battaniye, yastık, kıvrılmış giysi)"},
+      {t:"Hareket ağrı veriyorsa ayakları kaldırmaz"},
+      {t:"Sıkı kıyafetleri gevşetir, ıslak kıyafetleri çıkarır"},
+      {t:"Üzerini örterek ısı kaybını önler", k:true},
+      {t:"Yiyecek veya içecek vermez", k:true},
+      {t:"Kusuyorsa yan çevirir; bilinci kötüleşirse derlenme pozisyonu verir"},
+      {t:"Solunum durursa temel yaşam desteğine başlar", k:true}
+    ]
+  }
+];
+
+const DEGERLER = [
+  ["Göğüs basısı hızı","Dakikada 100–120"],
+  ["Bası derinliği · erişkin","5–6 cm"],
+  ["Bası derinliği · çocuk","5 cm"],
+  ["Bası derinliği · bebek","4 cm"],
+  ["Bası / solunum · erişkin","30 / 2"],
+  ["Bası / solunum · çocuk, bebek","Tek kişi 30 / 2 · iki kişi 15 / 2"],
+  ["Solunum kontrol süresi","En fazla 10 saniye"],
+  ["Üfleme süresi","1 saniye"],
+  ["Sırt vurusu / karın basısı","5 + 5 dönüşümlü"],
+  ["Kanamada doğrudan bası","En az 5 dakika"],
+  ["Şok pozisyonu · ayak","30–60 derece"],
+  ["Turnike malzemesi","En az 5–10 cm genişliğinde"]
+];
+
+/* ---- durum ---- */
+let ist=null, mod="sirala", sira=[], beklenen=0, hata=0, isaretli=[], t0=0, tik=null;
+
+const $ = s => document.querySelector(s);
+const el = (id) => document.getElementById(id);
+
+function ikiHane(n){ return String(n).padStart(2,"0"); }
+function sureYaz(){
+  const s = Math.floor((Date.now()-t0)/1000);
+  el("sure").textContent = ikiHane(Math.floor(s/60)) + ":" + ikiHane(s%60);
+}
+function sureBaslat(){ t0=Date.now(); sureYaz(); clearInterval(tik); tik=setInterval(sureYaz,1000); }
+function sureDurdur(){ clearInterval(tik); return Math.floor((Date.now()-t0)/1000); }
+
+function karistir(a){
+  const d=a.slice();
+  for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; }
+  return d;
+}
+
+/* ---- ana ekran ---- */
+function anaCiz(){
+  const bitti = JSON.parse(localStorage.getItem("iy_bitti")||"{}");
+  el("liste").innerHTML = VERI.map((v,i)=>`
+    <button class="ist" data-i="${i}">
+      <img src="${v.img}" alt="" onerror="this.style.visibility='hidden'">
+      <span class="t"><b>${v.ad}</b><span>${v.alt} · ${v.adimlar.length} basamak</span></span>
+      <span class="rozet ${bitti[v.id]?'ok':''}">${bitti[v.id] ? "%"+bitti[v.id] : "başla"}</span>
+    </button>`).join("");
+  el("degerler").innerHTML = DEGERLER.map(d=>
+    `<div class="deger"><span>${d[0]}</span><b>${d[1]}</b></div>`).join("");
+  el("liste").querySelectorAll(".ist").forEach(b=>
+    b.onclick=()=>istasyonAc(VERI[+b.dataset.i],"sirala"));
+}
+
+/* ---- istasyon ---- */
+function istasyonAc(v,m){
+  ist=v; mod=m; beklenen=0; hata=0; isaretli=[];
+  el("ana").classList.add("gizli"); el("sonuc").classList.add("gizli");
+  el("istasyon").classList.remove("gizli");
+  el("baslik").textContent=v.ad; el("altbaslik").textContent=v.alt;
+  el("gorsel").src=v.img; el("gorsel").alt=v.ad;
+  el("digerMod").textContent = (mod==="sirala") ? "Kontrol listesi" : "Sıralama";
+  if(mod==="sirala"){
+    el("modBaslik").textContent="Basamakları sıraya koy";
+    el("modIpucu").textContent="Doğru sırayla dokun. Yanlış dokunursan kırmızı yanar.";
+    sira = karistir(v.adimlar.map((a,i)=>({...a,asil:i})));
+  }else{
+    el("modBaslik").textContent="Kontrol listesi";
+    el("modIpucu").textContent="Uygulamayı yap, yaptığın her basamağa dokun. Sonunda puanını görürsün.";
+    sira = v.adimlar.map((a,i)=>({...a,asil:i}));
+  }
+  adimCiz(); sureBaslat(); window.scrollTo(0,0);
+}
+
+function adimCiz(){
+  el("adimlar").innerHTML = sira.map((a,i)=>{
+    let sinif="", no=i+1;
+    if(mod==="sirala"){
+      if(a.durum==="dogru"){ sinif="dogru"; no=a.yer; }
+      else if(a.durum==="yanlis"){ sinif="yanlis"; }
+      else { no="?"; }
+    }else{
+      if(isaretli.includes(a.asil)) sinif="dogru";
+    }
+    return `<button class="adim ${sinif}" data-i="${i}">
+      <span class="no">${no}</span>
+      <span>${a.t}${a.k?'<span class="kr">kritik</span>':''}</span>
+    </button>`;
+  }).join("");
+  el("adimlar").querySelectorAll(".adim").forEach(b=>b.onclick=()=>adimTik(+b.dataset.i));
+}
+
+function adimTik(i){
+  const a=sira[i];
+  if(mod==="sirala"){
+    if(a.durum==="dogru") return;
+    if(a.asil===beklenen){ a.durum="dogru"; a.yer=beklenen+1; beklenen++; }
+    else { a.durum="yanlis"; hata++; setTimeout(()=>{ a.durum=null; adimCiz(); },700); }
+    adimCiz();
+    if(beklenen===ist.adimlar.length) bitir();
+  }else{
+    const p=isaretli.indexOf(a.asil);
+    if(p>=0) isaretli.splice(p,1); else isaretli.push(a.asil);
+    adimCiz();
+    if(isaretli.length===ist.adimlar.length) bitir();
+  }
+}
+
+function bitir(){
+  const sn=sureDurdur();
+  const top=ist.adimlar.length;
+  let puan, bas, alt, detay;
+  if(mod==="sirala"){
+    puan = Math.max(0, Math.round((top-hata)/top*100));
+    bas = "Sıralama tamamlandı";
+    alt = `${top} basamak · ${hata} yanlış dokunuş · ${ikiHane(Math.floor(sn/60))}:${ikiHane(sn%60)}`;
+    detay = `<div class="deger"><span>Doğru sıraya koyduğun basamak</span><b>${top}</b></div>
+             <div class="deger"><span>Yanlış dokunuş</span><b>${hata}</b></div>
+             <div class="deger"><span>Süre</span><b>${ikiHane(Math.floor(sn/60))}:${ikiHane(sn%60)}</b></div>`;
+  }else{
+    const eksik = ist.adimlar.map((a,i)=>i).filter(i=>!isaretli.includes(i));
+    const krEksik = eksik.filter(i=>ist.adimlar[i].k);
+    puan = Math.round((top-eksik.length)/top*100);
+    bas = krEksik.length ? "Kritik basamak atlandı" : "Uygulama tamamlandı";
+    alt = `${top-eksik.length}/${top} basamak · ${ikiHane(Math.floor(sn/60))}:${ikiHane(sn%60)}`;
+    detay = eksik.length
+      ? `<p class="ipucu">Atladığın basamaklar:</p>` + eksik.map(i=>
+          `<div class="deger"><span>${ist.adimlar[i].t}</span>${ist.adimlar[i].k?'<b style="color:var(--no)">kritik</b>':''}</div>`).join("")
+      : `<div class="deger"><span>Tüm basamaklar yapıldı</span><b style="color:var(--ok)">tamam</b></div>`;
+  }
+  const kayit = JSON.parse(localStorage.getItem("iy_bitti")||"{}");
+  if(!kayit[ist.id] || kayit[ist.id] < puan){ kayit[ist.id]=puan; localStorage.setItem("iy_bitti",JSON.stringify(kayit)); }
+  el("sonucBaslik").textContent=bas;
+  el("sonucPuan").textContent="%"+puan;
+  el("sonucPuan").style.color = puan>=85 ? "var(--ok)" : (puan>=60 ? "var(--sari)" : "var(--no)");
+  el("sonucAlt").textContent=alt;
+  el("sonucDetay").innerHTML=detay;
+  el("istasyon").classList.add("gizli");
+  el("sonuc").classList.remove("gizli");
+  window.scrollTo(0,0);
+}
+
+function anaDon(){
+  sureDurdur();
+  el("istasyon").classList.add("gizli"); el("sonuc").classList.add("gizli");
+  el("ana").classList.remove("gizli"); anaCiz(); window.scrollTo(0,0);
+}
+
+el("geri").onclick=anaDon;
+el("sonucAna").onclick=anaDon;
+el("yeniden").onclick=()=>istasyonAc(ist,mod);
+el("sonucTekrar").onclick=()=>istasyonAc(ist,mod);
+el("digerMod").onclick=()=>istasyonAc(ist, mod==="sirala" ? "liste" : "sirala");
+
+anaCiz();
+</script>
+</body>
+</html>
